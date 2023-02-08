@@ -513,6 +513,10 @@ The wildfire-milter sourcetype is
 ```
 [wildfiremilter_syslog]
 EXTRACT-to-domain = to\=\<[\w\.\+\-\=]+@(?<todom>[^\>]*)\>
+EXTRACT-queue_id,opendkim_status = ^[^\n]*opendkim\[\d+\]:\s+(?P<queue_id>[^:]+):\s+(?!not authenticated)(?!.*not internal$)(?P<opendkim_status>.+)
+EXTRACT-queue_id,opendmarc_domain,opendmarc_status = ^[^\n]*opendmarc\[\d+\]:\s+(?!implicit authentication)(?P<queue_id>[^:]+):\s+(?!overriding)(?!SPF\s*\((mailfrom|helo)\):)(?P<opendmarc_domain>\S+)\s+(?P<opendmarc_status>\S+)
+EXTRACT-spf_status,spf_identity,spf_client,spf_helo,spf_from,spf_to = ^[^\n]*policyd-spf\[\d+\]:\s+(?P<spf_status>[^:]+);\s+identity=(?P<spf_identity>.+);\s+client-ip=(?P<spf_client>.+);\s+helo=(?P<spf_helo>.+);\s+envelope-from=(?P<spf_from>.+);\s+receiver=(?P<spf_to>.+)$
+EXTRACT-queue_id,spf_from,spf_status = ^[^\n]*opendmarc\[\d+\]:\s+(?P<queue_id>[^:]+):\s+SPF\s*\((?P<spf_identity>(?:mailfrom|helo))\):\s+(?P<spf_from>\S+)\s+(?P<spf_status>\S+)
 LINE_BREAKER = ([\r\n]+)
 MAX_TIMESTAMP_LOOKAHEAD = 128
 REPORT-syslog = syslog-extractions, removedelim
